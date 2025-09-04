@@ -1,0 +1,98 @@
+<% layout("boilerplate.ejs")%>
+
+    <body>
+        <div class="row mt-3">
+            <div class="col-8 offset-3">
+
+                <h3>
+                    <%=listting.title%>
+                </h3>
+            </div>
+        </div>
+        <br>
+        <div class="row">
+            <div class="col-8 offset-2">
+                <div class="card listing-card">
+                    <img src="<%=listting.image%>" class="card-img-top showimg" alt="...">
+                    <div class="card-body">
+                        <p class="card-text">
+
+                            <b>
+                                <%=listting.description%>
+                            </b>
+                            <br>
+                            <br>
+                            <b>
+                                &#8377;<%= listting.price.toLocaleString("en-IN")%>
+                            </b>
+                            <br>
+                            <br>
+                            <b>
+                                <%=listting.location%>
+                            </b>
+                            <br>
+                            <br>
+                            <b>
+                                <%=listting.country%>
+                            </b>
+
+
+                        </p>
+                    </div>
+                </div>
+
+
+                <br>
+                <button class="btn"><a href="/listing/<%=listting._id%>/edit" class="edit-link">edit this
+                        listing</a></button>
+                <br><br><br>
+                <form action="/listing/<%=listting._id%>?_method=DELETE" method="post">
+                    <button class="btn btn-dark">
+                        delete
+                    </button>
+                    <br><br>
+                </form>
+            </div>
+        </div>
+        <hr>
+        <div class="col-8 offset-3 mb-3">
+            <h4>Leave a Review</h4>
+            <form action="/listing/<%=listting._id%>/review" method="post" novalidate class="needs-validation">
+                <div class="mb-3 mt-3">
+                    <label for="rating" class="form-label ">Rating </label>
+                    <input type="range" min="1" max="5" id="rating" name="review[rating]" class="form-range">
+                </div>
+                <div class="mb-3 mt-3">
+                    <label for="comment" class="form-label">Comments</label>
+                    <textarea name="review[comment]" id="comment" cols="30" rows="5" class="form-control"
+                        required></textarea> <!-- moved closing tag up -->
+                    <div class="invalid-feedback">Please enter some comment</div>
+                </div>
+                <button class="btn btn-outline-dark">submit</button>
+            </form>
+
+            <hr>
+            <h4> All Reviews</h4>
+            <div class="row">
+                <% for (review of listting.review) { %>
+                    <div class="card col-5 mb-4 ms-3">
+                        <div class="card-body">
+                            <h5 class="card-title">Jane Doe</h5>
+                            <p class="card-text">
+                                <%= review.comment %>
+                            </p>
+                            <p class="card-text">
+                                <%= review.rating %>
+                            </p>
+                        </div>
+                        <form  class="mb-3" method="post" action="/listing/<%=listting._id%>/review/<%=review._id%>?_method=DELETE">
+                            <button class="btn btn-sm btn-dark">Delete</button>
+                        </form>
+                    </div>
+                    <% } %>
+            </div>
+
+
+        </div>
+        <script src="/public/form.js"></script>
+    </body>
